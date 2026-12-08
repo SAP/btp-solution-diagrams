@@ -19,10 +19,13 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 18
-          cache: yarn
+          node-version: 20.x
+          cache: npm
+          cache-dependency-path: guideline/package-lock.json
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        working-directory: ./guideline
+        run: npm ci
       - name: Test build website
-        run: yarn build
+        working-directory: ./guideline
+        run: npm run build
