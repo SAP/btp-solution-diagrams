@@ -13,7 +13,9 @@ jobs:
       contents: write
     steps:
     - name: Checkout source code
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     
     - name: Zip artifacts
       run: |
@@ -22,7 +24,7 @@ jobs:
         zip -jr ziptemp/btp-solution-diagrams-svg-libraries.zip assets/shape-libraries-and-editable-presets/svg/*.svg
     
     # No way to disable auto-generated source code zip links see: https://github.com/orgs/community/discussions/6003    
-    - uses: ncipollo/release-action@v1
+    - uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
       with:
         artifacts: "ziptemp/btp-solution-diagrams-drawio-libraries.zip, ziptemp/btp-solution-diagrams-svg-libraries.zip"
         artifactContentType: application/zip
